@@ -1,0 +1,3 @@
+- [x] Add border to the existing GIF image in yes_style.css
+- [ ] Add two additional images (img1.gif and img3.gif) below the existing one in yes_page.html
+- [x] Update yes_style.css to apply borders to the new images

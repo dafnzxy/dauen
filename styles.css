@@ -1,0 +1,283 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary-color: #ff3366;
+  --secondary-color: #ff8da1;
+  --bg-gradient-1: #0f051d;
+  --bg-gradient-2: #2d0b3d;
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --text-color: #fff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  background: linear-gradient(135deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 100%);
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Canvas styling */
+#heartCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Music Controller */
+.music-controller {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--secondary-color);
+  cursor: pointer;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  outline: none;
+}
+
+.music-controller:hover {
+  transform: scale(1.1);
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 20px rgba(255, 51, 102, 0.3);
+}
+
+.music-controller.playing {
+  color: var(--primary-color);
+  animation: pulse-music 2s infinite;
+}
+
+.music-icon {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.5s ease;
+  pointer-events: none;
+}
+
+.music-controller.playing .music-icon {
+  animation: spin-music 8s linear infinite;
+}
+
+/* Floating Music Notes */
+.music-note {
+  position: absolute;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  color: var(--secondary-color);
+}
+
+.music-controller.playing .note-1 {
+  animation: float-note-1 2s ease-in-out infinite;
+}
+
+.music-controller.playing .note-2 {
+  animation: float-note-2 2.3s ease-in-out infinite 0.5s;
+}
+
+@keyframes float-note-1 {
+  0% { transform: translate(0, 0) scale(0.5); opacity: 0; }
+  50% { opacity: 0.8; }
+  100% { transform: translate(-20px, -40px) rotate(-20deg) scale(1.2); opacity: 0; }
+}
+
+@keyframes float-note-2 {
+  0% { transform: translate(0, 0) scale(0.5); opacity: 0; }
+  50% { opacity: 0.8; }
+  100% { transform: translate(20px, -40px) rotate(20deg) scale(1.2); opacity: 0; }
+}
+
+@keyframes spin-music {
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse-music {
+  0% { box-shadow: 0 0 0 0 rgba(255, 51, 102, 0.4); }
+  70% { box-shadow: 0 0 0 15px rgba(255, 51, 102, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 51, 102, 0); }
+}
+
+/* Main Container */
+.container {
+  z-index: 2;
+  width: 95%;
+  max-width: 500px;
+  text-align: center;
+  animation: fade-in-up 1s ease-out;
+  position: relative;
+}
+
+/* Glassmorphism Card */
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 40px 30px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3),
+              0 0 15px 0 rgba(255, 51, 102, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* GIF Styling */
+.gif_container img {
+  width: 100%;
+  max-width: 230px;
+  height: auto;
+  border-radius: 15px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  margin-bottom: 25px;
+  transition: transform 0.5s ease;
+}
+
+.gif_container img:hover {
+  transform: scale(1.05) rotate(2deg);
+}
+
+/* Title text */
+.romantic-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.3em;
+  font-weight: 700;
+  color: var(--text-color);
+  margin-bottom: 30px;
+  line-height: 1.3;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(to right, #ffffff, #ffe5ec, #ffb3c6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Button Layout */
+.buttons {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  min-height: 70px;
+}
+
+/* Buttons Base */
+button {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.yes-button {
+  font-size: 1.15em;
+  padding: 12px 28px;
+  background: linear-gradient(45deg, #ff3366, #ff6b8b);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  box-shadow: 0 4px 15px rgba(255, 51, 102, 0.4);
+  animation: heartbeat 1.5s infinite;
+  z-index: 10;
+  white-space: nowrap;
+}
+
+.yes-button:hover {
+  transform: scale(1.1);
+  background: linear-gradient(45deg, #ff1a53, #ff5277);
+  box-shadow: 0 6px 20px rgba(255, 51, 102, 0.6);
+}
+
+.no-button {
+  font-size: 1.15em;
+  padding: 12px 28px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #eee;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50px;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  position: relative;
+  z-index: 5;
+  transition: transform 0.2s ease, background-color 0.3s ease;
+  white-space: nowrap;
+}
+
+.no-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Animations */
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  14% { transform: scale(1.08); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.08); }
+  70% { transform: scale(1); }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .romantic-title {
+    font-size: 1.9em;
+  }
+  .glass-card {
+    padding: 30px 20px;
+  }
+  .buttons {
+    flex-direction: column;
+    gap: 15px;
+    min-height: 120px;
+  }
+  .yes-button {
+    width: 100%;
+    text-align: center;
+  }
+  .no-button {
+    width: 100%;
+    text-align: center;
+  }
+}

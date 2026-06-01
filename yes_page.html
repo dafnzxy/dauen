@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knew you would say yes! ❤️</title>
+    <!-- Google Fonts for elegant typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="yes_style.css">
+</head>
+<body>
+    <!-- Heart Particles Background -->
+    <canvas id="heartCanvas"></canvas>
+
+    <!-- Synced Music Controller -->
+    <button class="music-controller" onclick="toggleMusic()" id="musicBtn" aria-label="Toggle Music" title="Play Music">
+        <svg class="music-icon" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <span class="music-note note-1">♫</span>
+        <span class="music-note note-2">♥</span>
+    </button>
+
+    <div class="main-wrapper">
+        <!-- Top Hero Section -->
+        <header class="hero-section">
+            <div class="glass-card hero-card">
+                <h1 class="header_text">Buat adikk auyell sayanggg</h1>
+                <div class="gif_container">
+                    <img src="https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif" alt="Cute Bear Kissing">
+                </div>
+                
+                <!-- Relationship Counter Widget -->
+                <div class="counter-container">
+                    <p class="counter-title">Perjalanan kebersamaan kita telah berjalan selama:</p>
+                    <div class="counter-display">
+                        <div class="counter-box">
+                            <span id="days" class="counter-number">00</span>
+                            <span class="counter-label">Hari</span>
+                        </div>
+                        <div class="counter-box">
+                            <span id="hours" class="counter-number">00</span>
+                            <span class="counter-label">Jam</span>
+                        </div>
+                        <div class="counter-box">
+                            <span id="minutes" class="counter-number">00</span>
+                            <span class="counter-label">Menit</span>
+                        </div>
+                        <div class="counter-box">
+                            <span id="seconds" class="counter-number">00</span>
+                            <span class="counter-label">Detik</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Relationship Timeline Section -->
+        <section class="timeline-section">
+            <h2 class="section-title">Lini Masa Cerita Kita</h2>
+            <div class="timeline">
+                <!-- Timeline Line -->
+                <div class="timeline-line"></div>
+
+                <!-- Milestone 1 -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot">♥</div>
+                    <div class="timeline-content glass-card">
+                        <div class="timeline-img">
+                            <img src="memori (14).jpeg" alt="pas kita photo booth">
+                        </div>
+                        <div class="timeline-text">
+                            <span class="timeline-date">pas kita photo booth</span>
+                            <h3></h3>
+                            <p>ini waktu kita photo booth buat pertama kali nya, pas itu kita abis jalan jalan, teus photo booth buat kenangan kita bareng bareng</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Milestone 2 -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot">♥</div>
+                    <div class="timeline-content glass-card">
+                        <div class="timeline-img">
+                            <img src="memori (9).jpeg" alt="kitaa kelja balenggan">
+                        </div>
+                        <div class="timeline-text">
+                            <span class="timeline-date">pas kita kelja balenggan</span>
+                            <h3></h3>
+                            <p>kita kelja bareng bareng sama sama seru seruan pass keljaaa ucuuuuu angettt.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Milestone 3 -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot">♥</div>
+                    <div class="timeline-content glass-card">
+                        <div class="timeline-img">
+                            <img src="memori (3).jpeg" alt="Bakar Bakar">
+                        </div>
+                        <div class="timeline-text">
+                            <span class="timeline-date">bakar bakar</span>
+                            <h3></h3>
+                            <p>kita triple date teyus bakal bakal bareng abis itu cerita cerita seru seruann balenggg awww aww</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Milestone 4 -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot">♥</div>
+                    <div class="timeline-content glass-card">
+                        <div class="timeline-img">
+                            <img src="memori (12).jpeg" alt="Melalui Rintangan">
+                        </div>
+                        <div class="timeline-text">
+                            <span class="timeline-date">ngabubulitt</span>
+                            <h3></h3>
+                            <p>kita ngabuburittt bareng buat pertama kali nyaa tauuu awww aww lucuu angett.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Milestone 5 -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot">♥</div>
+                    <div class="timeline-content glass-card">
+                        <div class="timeline-img">
+                            <img src="memori (13).jpeg" alt="jalan jalan bareng">
+                        </div>
+                        <div class="timeline-text">
+                            <span class="timeline-date">jalan jalann bareng</span>
+                            <h3></h3>
+                            <p>inii waktuu kitaa valenstinann barengg kita jalan jalann teyuss acuu ngacii bungaa buatt kamuuu hihihihii.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Milestone 6 -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot">♥</div>
+                    <div class="timeline-content glass-card">
+                        <div class="timeline-img">
+                            <img src="memori (6).jpeg" alt="nonton film bareng">
+                        </div>
+                        <div class="timeline-text">
+                            <span class="timeline-date">nonton filmmm</span>
+                            <h3></h3>
+                            <p>iniii kitaa waktuuu nontonn film ayah ini arahh nyaa kemanaa, sedihh bangett tauuu tapii kitaa samaa sama mengertii pass benerr benerrr lagii sedihh salingg nenanginn lucuu angett.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3D Polaroid Memory Deck Section -->
+        <section class="gallery-section">
+            <h2 class="section-title">Album Foto Memori Hati</h2>
+            <p class="gallery-subtitle">Klik atau ketuk foto teratas untuk membolak-balik album cinta kita!</p>
+            
+            <div class="electric-wrapper">
+                <div class="electric-card">
+                    <img src="memori (1).jpeg" alt="Foto 1">
+                    <span class="polaroid-caption">Awal Pertemuan 🌸</span>
+                </div>
+                <div class="electric-card">
+                    <img src="memori (2).jpeg" alt="Foto 2">
+                    <span class="polaroid-caption">Momen Kebersamaan ✨</span>
+                </div>
+                <div class="electric-card">
+                    <img src="memori (3).jpeg" alt="Foto 3">
+                    <span class="polaroid-caption">Senyum Indahmu 💕</span>
+                </div>
+                <div class="electric-card">
+                    <img src="memori (4).jpeg" alt="Foto 4">
+                    <span class="polaroid-caption">Hari-Hari Bahagia 🥰</span>
+                </div>
+                <div class="electric-card">
+                    <img src="memori (5).jpeg" alt="Foto 5">
+                    <span class="polaroid-caption">Kehangatan Cinta ☕</span>
+                </div>
+                <div class="electric-card">
+                    <img src="memori (6).jpeg" alt="Foto 6">
+                    <span class="polaroid-caption">Langkah Bersama 👣</span>
+                </div>
+                <div class="electric-card">
+                    <img src="memori (7).jpeg" alt="Foto 7">
+                    <span class="polaroid-caption">Momen Spesial 💖</span>
+                </div>
+                <div class="electric-card">
+                    <img src="memori (8).jpeg" alt="Foto 8">
+                    <span class="polaroid-caption">Tawa Bersamamu 😄</span>
+                </div>
+                <div class="electric-card">
+                    <img src="memori (9).jpeg" alt="Foto 9">
+                    <span class="polaroid-caption">Kenangan Indah 🌟</span>
+                </div>
+                <div class="electric-card">
+                    <img src="memori (10).jpeg" alt="Foto 10">
+                    <span class="polaroid-caption">Kasih Sayang Kita 🌹</span>
+                </div>
+                <div class="electric-card">
+                    <img src="memori (11).jpeg" alt="Foto 11">
+                    <span class="polaroid-caption">Bersamamu Selalu 🧸</span>
+                </div>
+                <div class="electric-card">
+                    <img src="memori (12).jpeg" alt="Foto 12">
+                    <span class="polaroid-caption">Detak Jantungku 💓</span>
+                </div>
+                <div class="electric-card">
+                    <img src="memori (13).jpeg" alt="Foto 13">
+                    <span class="polaroid-caption">Impian Kita 👕</span>
+                </div>
+                <div class="electric-card">
+                    <img src="memori (14).jpeg" alt="Foto 14">
+                    <span class="polaroid-caption">Lucunya Dirimu 🐱</span>
+                </div>
+                <div class="electric-card">
+                    <img src="memori (11).jpeg" alt="Foto 15">
+                    <span class="polaroid-caption">Pelukan Hangat 🤗</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Love Letter Section -->
+        <section class="letter-section reveal">
+            <h2 class="section-title">Surat Cinta Untukmu</h2>
+            <div class="glass-card letter-card">
+                <div class="letter-decor top-decor">✿</div>
+                <div class="letter-body">
+                    <p id="typewriter-text"></p>
+                </div>
+                <div class="letter-decor bottom-decor">✿</div>
+            </div>
+            
+            <div class="actions">
+                <a href="index.html" class="restart-btn">Mulai Dari Awal ❤️</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Script Execution -->
+    <script src="yes_script.js"></script>
+</body>
+</html>
